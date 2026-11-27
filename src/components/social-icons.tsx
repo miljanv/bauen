@@ -55,23 +55,30 @@ export function SocialIcons({
   instagram: string;
   youtube: string;
 }) {
+  const items = [
+    { href: twitter, label: "Twitter", Icon: IconTwitter },
+    { href: facebook, label: "Facebook", Icon: IconFacebook },
+    { href: linkedin, label: "LinkedIn", Icon: IconLinkedin },
+    { href: instagram, label: "Instagram", Icon: IconInstagram },
+    { href: youtube, label: "YouTube", Icon: IconYoutube },
+  ].filter((item) => item.href.trim().length > 0);
+
+  if (items.length === 0) return null;
+
   return (
     <div className="flex shrink-0 items-center gap-5">
-      <a href={twitter} className={iconWrap} aria-label="Twitter" rel="noreferrer" target="_blank">
-        <IconTwitter className="size-5" />
-      </a>
-      <a href={facebook} className={iconWrap} aria-label="Facebook" rel="noreferrer" target="_blank">
-        <IconFacebook className="size-5" />
-      </a>
-      <a href={linkedin} className={iconWrap} aria-label="LinkedIn" rel="noreferrer" target="_blank">
-        <IconLinkedin className="size-5" />
-      </a>
-      <a href={instagram} className={iconWrap} aria-label="Instagram" rel="noreferrer" target="_blank">
-        <IconInstagram className="size-5" />
-      </a>
-      <a href={youtube} className={iconWrap} aria-label="YouTube" rel="noreferrer" target="_blank">
-        <IconYoutube className="size-5" />
-      </a>
+      {items.map(({ href, label, Icon }) => (
+        <a
+          key={label}
+          href={href}
+          className={iconWrap}
+          aria-label={label}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <Icon className="size-5" />
+        </a>
+      ))}
     </div>
   );
 }

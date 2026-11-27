@@ -32,15 +32,14 @@ const tabs = [
     id: "niskogradnja",
     label: "Niskogradnja",
     title:
-      "Pripremni radovi, infrastruktura i temelji — siguran temelj za svaki objekat.",
+      "Saobraćajnice, mostovi, tuneli, nasipi i specijalni radovi vodovoda i kanalizacije.",
     bullets: [
-      "Iskop, nasip i stabilizacija tla",
-      "Saobraćajnice i platforme",
-      "Temeljne konstrukcije i drenaža",
+      "Velike i složene saobraćajnice",
+      "Mostovi, tuneli i nasipi",
+      "Vodovod, kanalizacija i odvodnja",
     ],
     paragraphs: [
-      "Povezujemo geotehničke analize sa izvođenjem kako bismo obezbedili stabilnost i dugovečnost objekta.",
-      "Radove planiramo u fazama uz jasnu dokumentaciju i kontrolu kvaliteta na terenu.",
+      "Nudimo kompletnu uslugu za izgradnju objekata niskogradnje. Kroz godine rada na terenu proširili smo tim i znanje kako bismo odgovorili na sve zahteve klijenata, koliko god obimni i specifični bili.",
     ],
     image: siteImages.home.serviceNiskogradnja,
     imageAlt: "Niskogradnja",
@@ -49,15 +48,14 @@ const tabs = [
     id: "restauracija",
     label: "Restauracija i održavanje",
     title:
-      "Sanacija, rekonstrukcija i održavanje postojećih objekata i infrastrukture.",
+      "Obnova starih objekata i redovno održavanje — vraćamo sjaj i produžavamo vek trajanja.",
     bullets: [
-      "Sanacija fasada i krovova",
-      "Rekonstrukcija enterijera",
-      "Održavanje i periodični pregledi",
+      "Restauracija stambenih i poslovnih objekata",
+      "Sanacija krovova i nosećih konstrukcija",
+      "Redovno i hitno održavanje",
     ],
     paragraphs: [
-      "Pristupamo osetljivim objektima uz minimalan prekid rada korisnika i jasan plan faza.",
-      "Koristimo materijale koji se uklapaju u postojeću strukturu i propise o zaštiti objekata.",
+      "Radimo kompletnu restauraciju starih stambenih zgrada, kuća i poslovnih prostora. Pružamo i usluge redovnog održavanja objekata od javnog značaja, kao i hitne intervencije za elektro, gipsarske, bravarske, grejne, molerske, vodovodne i keramičarske radove.",
     ],
     image: siteImages.home.serviceRestauracija,
     imageAlt: "Restauracija",
@@ -66,15 +64,14 @@ const tabs = [
     id: "specijalni",
     label: "Specijalni projekti",
     title:
-      "Specijalni i nestandardni građevinski zadaci — od logistike do složenih intervencija.",
+      "Gasna infrastruktura, hidrogradnja i specijalistička logistika na zahtevnim projektima.",
     bullets: [
-      "Specijalni transport i montaža",
-      "Rad u urbanom jezgru",
-      "Projekti pod posebnim režimima",
+      "Gasne stanice i gasna infrastruktura",
+      "Hidrogradnja i ekološki sistemi",
+      "Spoljnotrgovinski promet i logistika",
     ],
     paragraphs: [
-      "Tim inženjera prilagođava tehnologije uslovima terena i rokovima investitora.",
-      "Koordinacija sa nadležnim institucijama i podizvođačima ide kroz jednu tačku kontakta.",
+      "GTP Bauen vrši izgradnju gasnih stanica i kompletne gasne infrastrukture sa specijalističkom logistikom — što se najbolje vidi na projektu „Turski tok“ / „Balkanski tok“. Obavljamo i radove hidrogradnje: vodovod, kanalizacija, toplovod, brane i sisteme za navodnjavanje i odvodnjavanje.",
     ],
     image: siteImages.home.serviceSpecijalni,
     imageAlt: "Specijalni projekti",
@@ -89,6 +86,7 @@ export function HomeServices() {
   return (
     <Reveal
       as="section"
+      id="usluge"
       variant="fade-up"
       duration={1000}
       className="relative scroll-mt-24 overflow-hidden bg-background pt-12 pb-24 md:pt-16 md:pb-32"

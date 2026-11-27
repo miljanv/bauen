@@ -8,7 +8,7 @@ import { HomeServices } from "@/components/home-services";
 import { HomeProjectFeature } from "@/components/home-project-feature";
 import { Reveal } from "@/components/reveal";
 import { SiteContainer } from "@/components/site-container";
-import { projects } from "@/lib/projects";
+import { getFeaturedProjects } from "@/lib/projects";
 import { siteImages } from "@/lib/site-images";
 import { createPageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -42,12 +42,17 @@ export default function HomePage() {
               <p className="mt-0 font-sans text-[clamp(2rem,6vw,3.875rem)] font-semibold leading-[1.1] text-primary lg:text-[62px]">
                 za vaše ambicije
               </p>
+              <p className="mx-auto mt-6 max-w-3xl font-sans text-base font-normal leading-relaxed text-white/80 md:text-xl">
+                Tri decenije gradimo mostove između vizija i stvarnosti. Naša
+                stručnost omogućava da vaše ideje ožive u kvalitetnim,
+                pouzdanim, trajnim i održivim sistemima.
+              </p>
             </Reveal>
             <Reveal
               variant="fade-up"
               delay={250}
               duration={800}
-              className="mt-40 flex justify-center md:mt-56 lg:mt-44"
+              className="mt-16 flex justify-center md:mt-24 lg:mt-20"
             >
               <BauenCtaLink href="/o-nama">
                 O NAMA
@@ -123,7 +128,7 @@ export default function HomePage() {
           </Reveal>
 
           <div className="mt-16 flex flex-col md:mt-20">
-            {projects.map((project, i) => (
+            {getFeaturedProjects().map((project, i) => (
               <div
                 key={project.slug}
                 className={cn(

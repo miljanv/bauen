@@ -17,40 +17,30 @@ const CATEGORY_COPY = {
   niskogradnja: {
     label: "Niskogradnja",
     description:
-      "Realizujemo porodične kuće, poslovne objekte manjeg obima, industrijske hale i prateću infrastrukturu. Planiranje, izvođenje i predaja ključ u ruke uz jasne rokove i transparentan budžet.",
+      "Nudimo kompletnu uslugu za objekte niskogradnje — velike saobraćajnice, mostove, tuneli, nasipi, ivične i odvodne trake, kao i specijalne poslove vodovoda i kanalizacije.",
   },
   restauracija: {
     label: "Restauracija i održavanje",
     description:
-      "Sanacije fasada, krovova i enterijera, jačanje konstrukcija i adaptacije postojećih objekata u skladu sa propisima. Održavanje nakon predaje produžava vek trajanja i štedi troškove u dugom roku.",
+      "Kompletna restauracija starih stambenih zgrada, kuća i poslovnih prostora, sanacija krovova i nosećih konstrukcija, kao i redovno održavanje objekata od javnog značaja.",
   },
   specijalni: {
     label: "Specijalni projekti",
     description:
-      "Kompleksni zahtevi, nestandardne geometrije i logistički zahtevna gradilišta — kombinujemo iskustvo inženjera i izvođača da isporučimo rešenje prilagođeno lokaciji i investitoru.",
+      "Izgradnja gasnih stanica i kompletne gasne infrastrukture sa specijalističkom logistikom, kao i radovi hidrogradnje — vodovod, kanalizacija, toplovod i sistemi za odvodnjavanje.",
   },
 } as const;
 
 type CategoryId = keyof typeof CATEGORY_COPY;
 
-const showcaseSlugs = [
-  "gradjevinski-radovi-balkanski-tok",
-  "radovi-auto-put-milos-veliki",
-  "asfaltna-baza-extra-auto",
-  "sportski-centar-zmajevo",
-] as const;
-
-const showcaseProjects = showcaseSlugs
-  .map((slug) => projects.find((p) => p.slug === slug))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p))
-  .map((p, index) => ({
-    slug: p.slug,
-    title: p.title,
-    description: p.summaryShort,
-    image: p.heroImage,
-    alt: p.heroImageAlt,
-    reverse: index % 2 === 1,
-  }));
+const showcaseProjects = projects.map((p, index) => ({
+  slug: p.slug,
+  title: p.title,
+  description: p.summaryShort,
+  image: p.heroImage,
+  alt: p.heroImageAlt,
+  reverse: index % 2 === 1,
+}));
 
 export function ProjektiPortfolio() {
   const [active, setActive] = useState<CategoryId>("visokogradnja");

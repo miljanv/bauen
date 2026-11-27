@@ -92,7 +92,7 @@ export default function ContactPage() {
       label: "Instagram",
     },
     { href: siteConfig.social.discord, src: icons.discord, label: "Discord" },
-  ] as const;
+  ].filter((s) => s.href.trim().length > 0);
 
   return (
     <section className="relative min-h-dvh overflow-x-clip outline-none">
@@ -178,6 +178,12 @@ export default function ContactPage() {
                     >
                       {siteConfig.email}
                     </ContactRow>
+                    <ContactRow
+                      href={`mailto:${siteConfig.jobsEmail}`}
+                      iconSrc={icons.email}
+                    >
+                      {siteConfig.jobsEmail}
+                    </ContactRow>
                     <div className="flex flex-col items-center gap-3 text-center lg:flex-row lg:items-start lg:gap-[49px] lg:text-left">
                       <ContactIcon src={icons.location} />
                       <p className="font-sans text-base font-normal leading-6 text-white">
@@ -204,26 +210,28 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="relative z-10 flex flex-wrap items-center justify-center gap-6 lg:justify-start">
-                    {socialTriple.map((s) => (
-                      <Link
-                        key={s.label}
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="relative size-[30px] shrink-0 transition-opacity hover:opacity-90"
-                        aria-label={s.label}
-                      >
-                        <Image
-                          src={s.src}
-                          alt=""
-                          width={30}
-                          height={30}
-                          className="size-[30px] object-contain"
-                        />
-                      </Link>
-                    ))}
-                  </div>
+                  {socialTriple.length > 0 ? (
+                    <div className="relative z-10 flex flex-wrap items-center justify-center gap-6 lg:justify-start">
+                      {socialTriple.map((s) => (
+                        <Link
+                          key={s.label}
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="relative size-[30px] shrink-0 transition-opacity hover:opacity-90"
+                          aria-label={s.label}
+                        >
+                          <Image
+                            src={s.src}
+                            alt=""
+                            width={30}
+                            height={30}
+                            className="size-[30px] object-contain"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  ) : null}
                 </aside>
 
                 <div className="relative z-[10] order-2 bg-background px-5 py-8 max-lg:border-t max-lg:border-white/5 md:px-8 md:py-10 lg:order-2 lg:col-start-2 lg:row-start-1 lg:-ml-[303px] lg:flex lg:min-h-[667px] lg:w-[calc(100%+303px)] lg:max-w-[998px] lg:flex-col lg:justify-center lg:border-t-0 lg:px-10 lg:py-16">

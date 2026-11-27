@@ -24,8 +24,8 @@ const milestones = [
         src: siteImages.about.construction1,
         alt: "Bauen tim na gradilištu osamdesetih godina",
       },
-      { src: siteImages.projekti.balkanskiTok.gallery1, alt: "Gradilište" },
       { src: siteImages.home.serviceRestauracija, alt: "Restauracija objekta" },
+      { src: siteImages.home.serviceConstruction, alt: "Visokogradnja" },
     ],
   },
   {
@@ -36,8 +36,20 @@ const milestones = [
         src: siteImages.about.construction2,
         alt: "Izgradnja stambenih blokova devedesetih",
       },
-      { src: siteImages.projekti.balkanskiTok.gallery3, alt: "Gradilište" },
       { src: siteImages.home.serviceNiskogradnja, alt: "Radovi niskogradnje" },
+      { src: siteImages.home.serviceSpecijalni, alt: "Specijalni radovi" },
+    ],
+  },
+  {
+    year: "1993.",
+    text: "Sistem zadruga se polako urušavao tako da se javila potreba za samostalnim nastupanjem na tržištu. Samostalna građevinska radnja prerasla je u nešto više — rodilo se Građevinsko trgovinsko preduzeće „BAUEN“, koje i danas nastupa pod tim imenom.",
+    images: [
+      {
+        src: siteImages.about.construction3,
+        alt: "Osnivanje i rast kompanije Bauen",
+      },
+      { src: siteImages.home.serviceConstruction, alt: "Građevinski objekat" },
+      { src: siteImages.home.serviceNiskogradnja, alt: "Infrastruktura" },
     ],
   },
   {
@@ -48,7 +60,10 @@ const milestones = [
         src: siteImages.about.construction3,
         alt: "Savremeno gradilište sa kranom",
       },
-      { src: siteImages.projekti.balkanskiTok.gallery5, alt: "Gradilište" },
+      {
+        src: "/images/projekti/balkanski-tok/hero.jpg",
+        alt: "Infrastrukturni projekat Balkanski tok",
+      },
       { src: siteImages.home.serviceConstruction, alt: "Visokogradnja" },
     ],
   },
@@ -123,6 +138,36 @@ export default function AboutPage() {
       </section>
 
       <AboutMilestones milestones={milestones} />
+
+      <Reveal
+        as="section"
+        variant="fade-up"
+        duration={1000}
+        className="relative overflow-x-hidden bg-background pb-12 md:pt-16 md:pb-16 lg:pt-24 lg:pb-20"
+      >
+        <SiteContainer className="relative grid gap-10 md:grid-cols-2 md:gap-16">
+          <div>
+            <h2 className="font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-normal leading-[1.1] text-primary">
+              Misija
+            </h2>
+            <p className="mt-4 font-sans text-base font-normal leading-relaxed text-neutral-50 md:text-xl md:leading-[1.25]">
+              Kontinuiranim rastom i širenjem poslovnog okvira, kroz kvalitetnu
+              realizaciju projekata, nastojimo da izgradimo dugoročne i
+              obostrano korisne odnose sa našim klijentima.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-normal leading-[1.1] text-primary">
+              Vizija
+            </h2>
+            <p className="mt-4 font-sans text-base font-normal leading-relaxed text-neutral-50 md:text-xl md:leading-[1.25]">
+              Postati pouzdan poslovni partner kome se može verovati i
+              regionalni lider u građevinskoj industriji uz povećanje poslovnih
+              delatnosti, obima poslovanja i veličine objekata.
+            </p>
+          </div>
+        </SiteContainer>
+      </Reveal>
 
       <Reveal
         as="section"

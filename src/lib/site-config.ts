@@ -4,6 +4,7 @@ export const siteConfig = {
   description:
     "Bauen obavlja građevinske radove, rekonstrukcije i upravljanje projektima uz fokus na kvalitet, rokove i transparentnost.",
   email: "info@bauen.rs",
+  jobsEmail: "posao@bauen.rs",
   phone: "+381 66 604 00 22",
   address: {
     street: "Milivoja Čobanskog 200",
@@ -15,13 +16,14 @@ export const siteConfig = {
     { days: "Ponedeljak – Petak", hours: "08:00 – 16:00" },
     { days: "Subota – Nedelja", hours: "Zatvoreno" },
   ],
+  /** Ostavi prazan string dok nema pravog profila — ikone se ne prikazuju. */
   social: {
-    twitter: "https://twitter.com",
-    facebook: "https://www.facebook.com",
-    discord: "https://discord.com",
-    linkedin: "https://www.linkedin.com",
-    instagram: "https://www.instagram.com",
-    youtube: "https://www.youtube.com",
+    twitter: "",
+    facebook: "",
+    discord: "",
+    linkedin: "",
+    instagram: "",
+    youtube: "",
   },
 } as const;
 

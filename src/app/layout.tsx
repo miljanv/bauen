@@ -28,9 +28,11 @@ export const metadata: Metadata = {
     "građevinska firma",
     "gradjevina",
     "Bauen",
+    "Vrbas",
     "rekonstrukcija",
     "projektovanje",
-    "Beograd",
+    "niskogradnja",
+    "visokogradnja",
   ],
   authors: [{ name: siteConfig.name }],
   openGraph: {
