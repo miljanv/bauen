@@ -16,7 +16,7 @@ export function ProjectJsonLd({ project }: ProjectJsonLdProps) {
     description: project.seoDescription,
     url,
     image: `${getSiteUrl()}${project.heroImage}`,
-    about: project.category,
+    about: project.category.label,
     inLanguage: "sr",
     creator: {
       "@type": "Organization",

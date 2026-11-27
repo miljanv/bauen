@@ -1,5 +1,10 @@
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+} from "node:fs";
 import path from "node:path";
 import { Client } from "basic-ftp";
 
@@ -26,6 +31,8 @@ const port = Number(process.env.FTP_PORT || 21);
 // Loopia Autobahn serves the domain from <domain>/public_html (not account-root public_html).
 const remoteDir = process.env.FTP_REMOTE_DIR?.trim() || "bauen.rs/public_html";
 const outDir = path.resolve("out");
+const forceFull = process.env.FTP_FORCE_FULL === "true";
+const dryRun = process.env.FTP_DRY_RUN === "true";
 
 // Large galleries + FTPS can be slow; keep the socket alive for a long upload.
 const client = new Client(300_000);
@@ -44,7 +51,7 @@ try {
   });
 
   console.log(`Connected. Ensuring remote dir ${remoteDir}/ ...`);
-  // ensureDir CDs into the path — uploadFromDir must use the current dir (no 2nd remote arg).
+  // ensureDir CDs into the path — uploads use the current dir (no absolute remote arg).
   await client.ensureDir(remoteDir);
   console.log(`CWD is now ${remoteDir}`);
 
@@ -54,24 +61,58 @@ try {
     console.log(`  ${e.isDirectory ? "d" : "-"} ${e.name}`);
   }
 
-  // Prefer moving large WP/backup trees out of the web root before deleting leftovers.
-  await maybeMoveWpBackups(client, before);
-  const afterMove = await client.list();
-  await cleanAutobahnBlockers(client, afterMove);
+  if (dryRun) {
+    console.log("FTP_DRY_RUN=true — skipping Autobahn cleanup and uploads.");
+  } else {
+    // Prefer moving large WP/backup trees out of the web root before deleting leftovers.
+    await maybeMoveWpBackups(client, before);
+    const afterMove = await client.list();
+    await cleanAutobahnBlockers(client, afterMove);
+  }
 
   let files = 0;
   let bytes = 0;
-  client.trackProgress((info) => {
-    if (info.type === "upload" && info.bytes === 0) {
-      files += 1;
-      console.log(`  ↑ ${info.name}`);
-    }
-    bytes = info.bytesOverall;
-  });
+  if (!dryRun) {
+    client.trackProgress((info) => {
+      if (info.type === "upload" && info.bytes === 0) {
+        files += 1;
+        console.log(`  ↑ ${info.name}`);
+      }
+      bytes = info.bytesOverall;
+    });
+  }
 
-  console.log("Uploading out/ into current remote dir (can take several minutes)...");
-  await client.uploadFromDir(outDir);
-  client.trackProgress();
+  if (forceFull) {
+    console.log("FTP_FORCE_FULL=true — re-uploading every file.");
+  } else {
+    console.log(
+      "Incremental upload: skip remote files whose size matches local (set FTP_FORCE_FULL=true to override).",
+    );
+  }
+  if (dryRun) {
+    console.log("Dry-run: printing would-upload / skip only.");
+  } else {
+    console.log("Uploading out/ into current remote dir (can take several minutes)...");
+  }
+
+  const stats = await uploadIncremental(client, outDir, {
+    forceFull,
+    dryRun,
+  });
+  if (!dryRun) {
+    client.trackProgress();
+  }
+
+  console.log(
+    `${dryRun ? "Dry-run" : "Done"}: uploaded ${stats.uploaded}, skipped ${stats.skipped} unchanged, ${stats.failed} failed` +
+      (dryRun
+        ? ""
+        : `, ${(bytes / 1024 / 1024).toFixed(1)} MB → ${user}@${host}:${remoteDir}`),
+  );
+
+  if (dryRun) {
+    process.exit(stats.failed > 0 ? 1 : 0);
+  }
 
   const after = await client.list();
   console.log(`Remote listing after upload (${after.length} entries):`);
@@ -89,11 +130,127 @@ try {
     );
   }
 
+  if (stats.failed > 0) {
+    throw new Error(`Upload finished with ${stats.failed} failed file(s).`);
+  }
+
   console.log(
-    `Done: ${files} files, ${(bytes / 1024 / 1024).toFixed(1)} MB → ${user}@${host}:${remoteDir}`,
+    `Verified: ${files} progress uploads, ${(bytes / 1024 / 1024).toFixed(1)} MB → ${user}@${host}:${remoteDir}`,
   );
 } finally {
   client.close();
+}
+
+/**
+ * Walk localDir (already mirrored as remote CWD). List each remote dir once,
+ * skip files whose remote size matches local size unless forceFull.
+ */
+async function uploadIncremental(client, localDir, { forceFull, dryRun }) {
+  const stats = { uploaded: 0, skipped: 0, failed: 0 };
+  await uploadToWorkingDir(client, localDir, "", { forceFull, dryRun, stats });
+  return stats;
+}
+
+async function uploadToWorkingDir(client, localDir, relPrefix, opts) {
+  const { forceFull, dryRun, stats } = opts;
+
+  /** @type {Map<string, number>} */
+  let remoteSizes = new Map();
+  try {
+    const listing = await client.list();
+    for (const entry of listing) {
+      // Prefer size for non-dirs (some LIST parsers leave type Unknown).
+      if (!entry.isDirectory) {
+        remoteSizes.set(entry.name, entry.size);
+      }
+    }
+  } catch (err) {
+    console.warn(
+      `  Warning: could not list remote ${relPrefix || "."}: ${err.message} — will upload all files here`,
+    );
+    remoteSizes = new Map();
+  }
+
+  const names = readdirSync(localDir);
+  for (const name of names) {
+    const localPath = path.join(localDir, name);
+    const st = statSync(localPath);
+    const rel = relPrefix ? `${relPrefix}/${name}` : name;
+
+    if (st.isDirectory()) {
+      try {
+        if (!dryRun) {
+          await client.sendIgnoringError("MKD " + name);
+          await client.cd(name);
+          await uploadToWorkingDir(client, localPath, rel, opts);
+          await client.cdup();
+        } else {
+          try {
+            await client.cd(name);
+            await uploadToWorkingDir(client, localPath, rel, opts);
+            await client.cdup();
+          } catch {
+            // Remote dir missing — everything under it would be uploaded.
+            countLocalTreeAsUpload(localPath, rel, stats, dryRun);
+          }
+        }
+      } catch (err) {
+        stats.failed += 1;
+        console.warn(`  ✗ dir ${rel}/: ${err.message}`);
+        try {
+          await client.cdup();
+        } catch {
+          /* ignore */
+        }
+      }
+      continue;
+    }
+
+    if (!st.isFile()) continue;
+
+    const remoteSize = remoteSizes.get(name);
+    const unchanged =
+      !forceFull && remoteSize !== undefined && remoteSize === st.size;
+
+    if (unchanged) {
+      stats.skipped += 1;
+      if (dryRun || process.env.FTP_VERBOSE === "true") {
+        console.log(`  = skip ${rel} (${st.size} bytes)`);
+      }
+      continue;
+    }
+
+    if (dryRun) {
+      stats.uploaded += 1;
+      console.log(`  → would upload ${rel} (${st.size} bytes)`);
+      continue;
+    }
+
+    try {
+      await client.uploadFrom(localPath, name);
+      stats.uploaded += 1;
+    } catch (err) {
+      stats.failed += 1;
+      console.warn(`  ✗ ${rel}: ${err.message}`);
+    }
+  }
+}
+
+/** Count local files as would-upload when remote dir is absent (dry-run). */
+function countLocalTreeAsUpload(localDir, relPrefix, stats, dryRun) {
+  for (const name of readdirSync(localDir)) {
+    const localPath = path.join(localDir, name);
+    const st = statSync(localPath);
+    const rel = relPrefix ? `${relPrefix}/${name}` : name;
+    if (st.isDirectory()) {
+      countLocalTreeAsUpload(localPath, rel, stats, dryRun);
+    } else if (st.isFile()) {
+      stats.uploaded += 1;
+      if (dryRun) {
+        console.log(`  → would upload ${rel} (${st.size} bytes, new dir)`);
+      }
+    }
+  }
 }
 
 /** Autobahn returns 403 if .htaccess or .php remain in the web root. */

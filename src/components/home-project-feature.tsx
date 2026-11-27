@@ -134,7 +134,7 @@ export function HomeProjectFeature({
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className="h-px w-10 bg-primary/60" aria-hidden />
-          <span className="text-neutral-400">{project.category}</span>
+          <span className="text-neutral-400">{project.category.label}</span>
         </div>
         <h3 className="mt-4 max-w-[960px] text-balance font-heading text-[clamp(1.75rem,4vw,3rem)] font-normal leading-[1.1] text-white">
           <Link href={href} className="transition-colors hover:text-primary">

@@ -1,54 +1,54 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { ProjectShowcaseCard } from "@/components/project-showcase-card";
 import { Reveal } from "@/components/reveal";
 import { SiteContainer } from "@/components/site-container";
-import { getProjectPath, projects } from "@/lib/projects";
+import {
+  getProjectPath,
+  getProjectsByCategory,
+  projectCategories,
+  type ProjectCategorySlug,
+} from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
-const CATEGORY_COPY = {
-  visokogradnja: {
-    label: "Visokogradnja",
-    description:
-      "Obavljamo sve poslove koji spadaju u domen visoke gradnje kao što su izgradnja stambenih zgrada, poslovnih prostora, kuća, magacina i zgrada drugih tipova i profila. Naš tim stručnjaka je spreman da u svakom trenutku pruži potrebnu ekspertizu bilo da se radi o sopstvenim ili poručenim projektima. Pružamo i komplet usluga od grubih gradjevinskih radova, pa do svih vrsta zanatskih radova.",
-  },
-  niskogradnja: {
-    label: "Niskogradnja",
-    description:
-      "Nudimo kompletnu uslugu za objekte niskogradnje — velike saobraćajnice, mostove, tuneli, nasipi, ivične i odvodne trake, kao i specijalne poslove vodovoda i kanalizacije.",
-  },
-  restauracija: {
-    label: "Restauracija i održavanje",
-    description:
-      "Kompletna restauracija starih stambenih zgrada, kuća i poslovnih prostora, sanacija krovova i nosećih konstrukcija, kao i redovno održavanje objekata od javnog značaja.",
-  },
-  specijalni: {
-    label: "Specijalni projekti",
-    description:
-      "Izgradnja gasnih stanica i kompletne gasne infrastrukture sa specijalističkom logistikom, kao i radovi hidrogradnje — vodovod, kanalizacija, toplovod i sistemi za odvodnjavanje.",
-  },
-} as const;
+type FilterId = "svi" | ProjectCategorySlug;
 
-type CategoryId = keyof typeof CATEGORY_COPY;
+const ALL_FILTER = {
+  slug: "svi" as const,
+  label: "Svi projekti",
+  description:
+    "Pregled realizovanih projekata Bauen-a — gasovodi, industrija, niskogradnja i visokogradnja širom Srbije.",
+};
 
-const showcaseProjects = projects.map((p, index) => ({
-  slug: p.slug,
-  title: p.title,
-  description: p.summaryShort,
-  image: p.heroImage,
-  alt: p.heroImageAlt,
-  reverse: index % 2 === 1,
-}));
+const filters: {
+  slug: FilterId;
+  label: string;
+  description: string;
+}[] = [
+  ALL_FILTER,
+  ...projectCategories.map(({ slug, label, description }) => ({
+    slug,
+    label,
+    description,
+  })),
+];
 
 export function ProjektiPortfolio() {
-  const [active, setActive] = useState<CategoryId>("visokogradnja");
-  const activeCopy = CATEGORY_COPY[active];
-  const categories = Object.entries(CATEGORY_COPY) as [
-    CategoryId,
-    (typeof CATEGORY_COPY)[CategoryId],
-  ][];
+  const [active, setActive] = useState<FilterId>("svi");
+  const activeCopy = filters.find((f) => f.slug === active) ?? ALL_FILTER;
+
+  const showcaseProjects = useMemo(() => {
+    return getProjectsByCategory(active).map((p, index) => ({
+      slug: p.slug,
+      title: p.title,
+      description: p.summaryShort,
+      image: p.heroImage,
+      alt: p.heroImageAlt,
+      reverse: index % 2 === 1,
+    }));
+  }, [active]);
 
   return (
     <section className="overflow-x-hidden bg-background py-20 md:py-28">
@@ -59,17 +59,17 @@ export function ProjektiPortfolio() {
             role="tablist"
             aria-label="Kategorije projekata"
           >
-            {categories.map(([id, { label }]) => {
-              const selected = active === id;
+            {filters.map(({ slug, label }) => {
+              const selected = active === slug;
               return (
                 <button
-                  key={id}
+                  key={slug}
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  id={`projekti-tab-${id}`}
-                  aria-controls={`projekti-panel-${id}`}
-                  onClick={() => setActive(id)}
+                  id={`projekti-tab-${slug}`}
+                  aria-controls={`projekti-panel-${slug}`}
+                  onClick={() => setActive(slug)}
                   className={cn(
                     "relative shrink-0 cursor-pointer whitespace-nowrap border-b-2 border-transparent px-3 py-6 font-sans text-xl font-normal transition-colors md:px-5",
                     selected
