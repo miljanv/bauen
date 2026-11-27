@@ -10,10 +10,10 @@ export type ProjectGalleryItem = {
 };
 
 export type ProjectCategorySlug =
-  | "gasovodi"
-  | "industrija"
+  | "visokogradnja"
   | "niskogradnja"
-  | "visokogradnja";
+  | "restauracija"
+  | "specijalni";
 
 export type ProjectCategory = {
   slug: ProjectCategorySlug;
@@ -24,16 +24,10 @@ export type ProjectCategory = {
 /** Primarne kategorije portfolija — svaki projekat ima tačno jednu. */
 export const projectCategories: readonly ProjectCategory[] = [
   {
-    slug: "gasovodi",
-    label: "Gasovodi",
+    slug: "visokogradnja",
+    label: "Visokogradnja",
     description:
-      "Građevinski radovi na gasnoj infrastrukturi — magistralni gasovodi, interkonektori, merne i primopredajne stanice, MRS i prateći objekti uz gasovodne trase.",
-  },
-  {
-    slug: "industrija",
-    label: "Industrija",
-    description:
-      "Radovi na industrijskim lokalitetima — platou, kotlarnice, fabrički objekti, temelji za silose i prateća infrastruktura proizvodnih kompleksa.",
+      "Stambeni, poslovni, sportski, javni i sakralni objekti — od konstrukcije do završnih radova.",
   },
   {
     slug: "niskogradnja",
@@ -42,10 +36,16 @@ export const projectCategories: readonly ProjectCategory[] = [
       "Saobraćajna infrastruktura i uređenje površina — nadvožnjaci, auto-putevi i parterna uređenja javnih prostora.",
   },
   {
-    slug: "visokogradnja",
-    label: "Visokogradnja",
+    slug: "restauracija",
+    label: "Restauracija i održavanje",
     description:
-      "Stambeni, poslovni, sportski, javni i sakralni objekti — od konstrukcije do završnih radova.",
+      "Obnova i građevinski radovi na postojećim objektima — restauracija, sanacija i održavanje radi produženja veka trajanja.",
+  },
+  {
+    slug: "specijalni",
+    label: "Specijalni projekti",
+    description:
+      "Gasna infrastruktura, industrijski platou i zahtevni specijalistički radovi — gasovodi, interkonektori, stanice i fabrički lokaliteti.",
   },
 ] as const;
 
@@ -116,13 +116,13 @@ export const projects: Project[] = [
     seoTitle: "Podzemna stanica gasa Banatski Dvor",
     seoDescription:
       "Bauen — podzemna stanica gasa u Banatskom Dvoru: armirački, betonski i građevinski radovi 2026.",
-    category: cat("gasovodi"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/podzemna-stanica-gasa-banatski-dvor/hero.jpg",
     heroImageAlt: "Armirački radovi na podzemnoj stanici gasa u Banatskom Dvoru",
     featured: true,
     meta: [
       { label: "Projekat", value: "Podzemna stanica gasa" },
-      { label: "Kategorija", value: cat("gasovodi").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Banatski Dvor, Srbija" },
     ],
     metaExpanded: [
@@ -149,13 +149,13 @@ export const projects: Project[] = [
     seoTitle: "Interkonektor Niš",
     seoDescription:
       "Bauen — građevinski radovi na gasnom interkonektoru u Nišu 2025.",
-    category: cat("gasovodi"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/interkonektor-nis/hero.jpg",
     heroImageAlt: "Radovi na trasi gasnog interkonektora kod Niša",
     featured: true,
     meta: [
       { label: "Projekat", value: "Interkonektor Niš" },
-      { label: "Kategorija", value: cat("gasovodi").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Niš, Srbija" },
     ],
     metaExpanded: [
@@ -182,13 +182,13 @@ export const projects: Project[] = [
     seoTitle: "Primopredajna stanica Banatski Dvor",
     seoDescription:
       "Bauen — primopredajna stanica gasa u Banatskom Dvoru: građevinski radovi 2025.",
-    category: cat("gasovodi"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/primopredajna-stanica-banatski-dvor/hero.jpg",
     heroImageAlt: "Primopredajna gasna stanica Banatski Dvor",
     featured: true,
     meta: [
       { label: "Projekat", value: "Primopredajna stanica" },
-      { label: "Kategorija", value: cat("gasovodi").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Banatski Dvor, Srbija" },
     ],
     metaExpanded: [
@@ -215,13 +215,13 @@ export const projects: Project[] = [
     seoTitle: "Plato Sunoko Vrbas",
     seoDescription:
       "Bauen — radovi na industrijskom platou Sunoko u Vrbasu 2025.",
-    category: cat("industrija"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/radovi-na-platou-sunoko-vrbas/hero.jpg",
     heroImageAlt: "Radovi na industrijskom platou Sunoko u Vrbasu",
     featured: true,
     meta: [
       { label: "Projekat", value: "Radovi na platou Sunoko" },
-      { label: "Kategorija", value: cat("industrija").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Vrbas, Srbija" },
     ],
     metaExpanded: [
@@ -249,12 +249,12 @@ export const projects: Project[] = [
     seoTitle: "MRS Gospođinci",
     seoDescription:
       "Bauen — glavna merno-regulaciona stanica u Gospođincima: građevinski radovi 2024.",
-    category: cat("gasovodi"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/mrs-gospodinci/hero.jpg",
     heroImageAlt: "Radovi na MRS u Gospođincima",
     meta: [
       { label: "Projekat", value: "Glavna merno-regulaciona stanica (MRS)" },
-      { label: "Kategorija", value: cat("gasovodi").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Gospođinci, Srbija" },
     ],
     metaExpanded: [
@@ -277,12 +277,12 @@ export const projects: Project[] = [
     seoTitle: "Plato KM Mont Vrbas",
     seoDescription:
       "Bauen — građevinski radovi na platou KM Mont u Vrbasu 2024.",
-    category: cat("industrija"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/plato-km-mont-vrbas/hero.jpg",
     heroImageAlt: "Radovi na platou KM Mont u Vrbasu",
     meta: [
       { label: "Projekat", value: "Plato KM Mont" },
-      { label: "Kategorija", value: cat("industrija").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Vrbas, Srbija" },
     ],
     metaExpanded: [
@@ -309,12 +309,12 @@ export const projects: Project[] = [
     seoTitle: "Fabrika alkohola Kovačica",
     seoDescription:
       "Bauen — temelji za silose u fabrici alkohola u Kovačici: armirački i betonski radovi 2024.",
-    category: cat("industrija"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/fabrika-alkohola-kovacica/hero.jpg",
     heroImageAlt: "Temelji i oplata za silose u fabrici alkohola u Kovačici",
     meta: [
       { label: "Projekat", value: "Fabrika alkohola — temelji za silose" },
-      { label: "Kategorija", value: cat("industrija").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Kovačica, Srbija" },
     ],
     metaExpanded: [
@@ -341,12 +341,12 @@ export const projects: Project[] = [
     seoTitle: "Kotlarnica Sunoko Vrbas",
     seoDescription:
       "Bauen — građevinski radovi na kotlarnici Sunoko u Vrbasu 2023.",
-    category: cat("industrija"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/kotlarnica-sunoko-vrbas/hero.jpg",
     heroImageAlt: "Radovi na kotlarnici Sunoko u Vrbasu",
     meta: [
       { label: "Projekat", value: "Kotlarnica Sunoko" },
-      { label: "Kategorija", value: cat("industrija").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Vrbas, Srbija" },
     ],
     metaExpanded: [
@@ -374,12 +374,12 @@ export const projects: Project[] = [
     seoTitle: "Gasifikacija Sunoko Vrbas",
     seoDescription:
       "Bauen — radovi na gasifikaciji kompleksa Sunoko u Vrbasu 2023.",
-    category: cat("gasovodi"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/gasifikacija-sunoko-vrbas/hero.jpg",
     heroImageAlt: "Radovi na gasifikaciji Sunoko u Vrbasu",
     meta: [
       { label: "Projekat", value: "Gasifikacija Sunoko" },
-      { label: "Kategorija", value: cat("gasovodi").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Vrbas, Srbija" },
     ],
     metaExpanded: [
@@ -407,12 +407,12 @@ export const projects: Project[] = [
     seoTitle: "Uklanjanje objekta Horgoš — Vrška Čuka",
     seoDescription:
       "Bauen — uklanjanje objekta u pojasu gasovodne cevi Horgoš — Vrška Čuka 2022.",
-    category: cat("gasovodi"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/uklanjanje-objekta-horgos-vrska-cuka/hero.jpg",
     heroImageAlt: "Uklanjanje objekta u pojasu gasovoda Horgoš — Vrška Čuka",
     meta: [
       { label: "Projekat", value: "Uklanjanje objekta u pojasu gasovoda" },
-      { label: "Kategorija", value: cat("gasovodi").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Horgoš — Vrška Čuka, Srbija" },
     ],
     metaExpanded: [
@@ -439,14 +439,14 @@ export const projects: Project[] = [
     seoTitle: "Magistralni gasovod Balkanski tok",
     seoDescription:
       "Bauen — građevinski radovi na magistralnom gasovodu Balkanski tok: merne i blok ventil stanice i kompresorska stanica u Žabarima.",
-    category: cat("gasovodi"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/balkanski-tok/hero.jpg",
     heroImageAlt: "Kompresorska stanica i objekti magistralnog gasovoda Balkanski tok",
     heroObjectPosition: "center 35%",
     featured: false,
     meta: [
       { label: "Projekat", value: "Balkanski tok / Turski tok" },
-      { label: "Kategorija", value: cat("gasovodi").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Srbija — Zaječar do Horgoša" },
     ],
     metaExpanded: [
@@ -512,12 +512,12 @@ export const projects: Project[] = [
     seoTitle: "Asfaltna baza Extra Auto",
     seoDescription:
       "Bauen — izrada asfaltne baze za Extra Auto: zemljani, betonski i prateći građevinski radovi.",
-    category: cat("industrija"),
+    category: cat("specijalni"),
     heroImage: "/images/projekti/extra-auto/hero.jpg",
     heroImageAlt: "Gradilište asfaltne baze Extra Auto",
     meta: [
       { label: "Projekat", value: "Asfaltna baza Extra Auto" },
-      { label: "Kategorija", value: cat("industrija").label },
+      { label: "Kategorija", value: cat("specijalni").label },
       { label: "Lokacija", value: "Srbija" },
     ],
     metaExpanded: [
@@ -698,12 +698,12 @@ export const projects: Project[] = [
     seoTitle: "Crkva u Lovćencu",
     seoDescription:
       "Bauen — građevinski radovi na crkvi u Lovćencu: izgradnja i završni radovi sakralnog objekta.",
-    category: cat("visokogradnja"),
+    category: cat("restauracija"),
     heroImage: "/images/projekti/crkva-lovcenac/hero.jpg",
     heroImageAlt: "Crkva u Lovćencu",
     meta: [
       { label: "Projekat", value: "Crkva u Lovćencu" },
-      { label: "Kategorija", value: cat("visokogradnja").label },
+      { label: "Kategorija", value: cat("restauracija").label },
       { label: "Lokacija", value: "Lovćenac, Srbija" },
     ],
     metaExpanded: [

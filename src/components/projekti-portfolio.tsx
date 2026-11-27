@@ -19,7 +19,7 @@ const ALL_FILTER = {
   slug: "svi" as const,
   label: "Svi projekti",
   description:
-    "Pregled realizovanih projekata Bauen-a — gasovodi, industrija, niskogradnja i visokogradnja širom Srbije.",
+    "Pregled realizovanih projekata Bauen-a — visokogradnja, niskogradnja, restauracija i specijalni projekti širom Srbije.",
 };
 
 const filters: {
