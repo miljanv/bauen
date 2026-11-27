@@ -143,35 +143,48 @@ export const projects: Project[] = [
   },
   {
     slug: "interkonektor-nis",
-    title: "Interkonektor, Niš",
+    title:
+      "Inženjerska zaštita radnog pojasa gasovoda MG10 Niš – Dimitrovgrad",
     subtitle:
-      "Građevinski radovi na gasnom interkonektoru u Nišu — trasa, objekti i prateća infrastruktura.",
-    seoTitle: "Interkonektor Niš",
+      "Interkonektor Bugarska – Srbija — deonica od km 25+400 do km 38+675.",
+    seoTitle: "Interkonektor MG10 Niš – Dimitrovgrad",
     seoDescription:
-      "Bauen — građevinski radovi na gasnom interkonektoru u Nišu 2025.",
+      "Bauen — inženjerska zaštita radnog pojasa gasovoda MG10 Niš – Dimitrovgrad (Interkonektor Bugarska – Srbija): sanacija klizišta, stabilizacija i pošumljavanje.",
     category: cat("specijalni"),
     heroImage: "/images/projekti/interkonektor-nis/hero.jpg",
-    heroImageAlt: "Radovi na trasi gasnog interkonektora kod Niša",
+    heroImageAlt:
+      "Radovi na inženjerskoj zaštiti radnog pojasa gasovoda MG10 Niš – Dimitrovgrad",
     featured: true,
     meta: [
-      { label: "Projekat", value: "Interkonektor Niš" },
+      { label: "Projekat", value: "MG10 Niš – Dimitrovgrad" },
       { label: "Kategorija", value: cat("specijalni").label },
-      { label: "Lokacija", value: "Niš, Srbija" },
+      { label: "Lokacija", value: "Niš – Dimitrovgrad, Srbija" },
     ],
     metaExpanded: [
       { label: "Godina", value: "2025" },
-      { label: "Tip radova", value: "Građevinski radovi na gasnoj infrastrukturi" },
+      {
+        label: "Tip radova",
+        value:
+          "Inženjerska zaštita radnog pojasa, sanacija klizišta, pošumljavanje",
+      },
+      { label: "Deonica", value: "km 25+400 — km 38+675" },
+      {
+        label: "Gasovod",
+        value: "Dvosmerni magistralni gasovod MG10 (Interkonektor Bugarska – Srbija)",
+      },
     ],
     summaryShort:
-      "Na gasnom interkonektoru kod Niša izveli smo građevinske radove na trasi i pratećoj infrastrukturi — zahtevan teren i precizna organizacija na koridoru.",
+      "Projekat inženjerske zaštite radnog pojasa gasovoda na deonici od km 25+400 do km 38+675, u okviru dvosmernog magistralnog gasovoda MG10 Niš – Dimitrovgrad (Interkonektor Bugarska – Srbija).",
     summaryParagraphs: [
-      "Projekat interkonektora u Nišu deo je energetske infrastrukture i obuhvata građevinske radove na trasi, objektima i pratećim površinama.",
-      "Tim Bauen-a radio je u uslovima aktivnog koridora, uz zaštitu kosina, zemljane radove i izvođenje betonskih i montažnih faza po projektu.",
+      "Projekat inženjerske zaštite radnog pojasa gasovoda na deonici od km 25+400 do km 38+675, u okviru dvosmernog magistralnog gasovoda MG10 Niš – Dimitrovgrad, predstavlja jedan od značajnijih projekata u dosadašnjem poslovanju naše kompanije.",
+      "Učešće na ovom projektu za našu firmu predstavlja posebno značajno iskustvo, imajući u vidu njegov strateški značaj za unapređenje gasne infrastrukture i povezivanje gasnih sistema Srbije i Bugarske.",
+      "U okviru projekta izvodili smo radove na inženjerskoj zaštiti radnog pojasa gasovoda, sanaciji i stabilizaciji klizišta, kao i radove na pošumljavanju i uređenju terena. Poseban značaj dat je primeni odgovarajućih tehničkih rešenja za zaštitu terena, sprečavanje daljeg razvoja erozionih procesa i obezbeđivanje dugoročne stabilnosti područja duž trase gasovoda.",
+      "Realizacijom ovih radova doprineli smo bezbednosti i očuvanju gasne infrastrukture, kao i sanaciji i unapređenju prostora obuhvaćenog izvođenjem radova.",
     ],
     gallery: galleryFromFolder(
       "/images/projekti/interkonektor-nis",
       24,
-      "Interkonektor Niš",
+      "Interkonektor MG10 Niš – Dimitrovgrad",
     ),
   },
   {
