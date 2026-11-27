@@ -8,7 +8,7 @@ import {
   getProjectBySlug,
   getProjectPath,
 } from "@/lib/projects";
-import { createPageMetadata, getSiteUrl } from "@/lib/seo";
+import { createPageMetadata, pageUrl } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -18,6 +18,8 @@ export function generateStaticParams() {
   return getAllProjectSlugs().map((slug) => ({ slug }));
 }
 
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const path = getProjectPath(slug);
-  const url = `${getSiteUrl()}${path}`;
+  const url = pageUrl(path);
 
   return {
     ...createPageMetadata({

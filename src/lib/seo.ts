@@ -10,6 +10,14 @@ export function getSiteUrl(): string {
   return "http://localhost:3000";
 }
 
+/** Page URL with a trailing slash, matching `trailingSlash: true`. */
+export function pageUrl(path = ""): string {
+  const base = getSiteUrl();
+  if (!path || path === "/") return `${base}/`;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${base}${normalized.endsWith("/") ? normalized : `${normalized}/`}`;
+}
+
 export function createPageMetadata({
   title,
   description,
@@ -19,7 +27,7 @@ export function createPageMetadata({
   description: string;
   path?: string;
 }): Metadata {
-  const url = `${getSiteUrl()}${path}`;
+  const url = pageUrl(path);
   return {
     title,
     description,

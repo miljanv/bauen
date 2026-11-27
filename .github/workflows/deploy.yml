@@ -1,0 +1,28 @@
+name: Deploy to Loopia
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: node scripts/deploy-ftp.mjs
+        env:
+          CI: true
+          NEXT_PUBLIC_SITE_URL: https://bauen.rs
+          FTP_HOST: ftpcluster.loopia.se
+          FTP_USER: bauen.rs
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: public_html

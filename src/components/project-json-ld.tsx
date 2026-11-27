@@ -1,13 +1,13 @@
 import type { Project } from "@/lib/projects";
 import { getProjectPath } from "@/lib/projects";
-import { getSiteUrl } from "@/lib/seo";
+import { getSiteUrl, pageUrl } from "@/lib/seo";
 
 type ProjectJsonLdProps = {
   project: Project;
 };
 
 export function ProjectJsonLd({ project }: ProjectJsonLdProps) {
-  const url = `${getSiteUrl()}${getProjectPath(project.slug)}`;
+  const url = pageUrl(getProjectPath(project.slug));
 
   const jsonLd = {
     "@context": "https://schema.org",

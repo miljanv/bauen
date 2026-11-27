@@ -1,5 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
-import { getSiteUrl } from "@/lib/seo";
+import { pageUrl } from "@/lib/seo";
 
 export function OrganizationJsonLd() {
   const data = {
@@ -7,7 +7,7 @@ export function OrganizationJsonLd() {
     "@type": "Organization",
     name: siteConfig.name,
     description: siteConfig.description,
-    url: getSiteUrl(),
+    url: pageUrl(),
     email: siteConfig.email,
     telephone: siteConfig.phone,
     address: {
