@@ -51,6 +51,329 @@ function galleryFromFolder(
 
 export const projects: Project[] = [
   {
+    slug: "podzemna-stanica-gasa-banatski-dvor",
+    title: "Podzemna stanica gasa, Banatski Dvor",
+    subtitle:
+      "Građevinski i armirački radovi na podzemnoj gasnoj stanici u Banatskom Dvoru.",
+    seoTitle: "Podzemna stanica gasa Banatski Dvor",
+    seoDescription:
+      "Bauen — podzemna stanica gasa u Banatskom Dvoru: armirački, betonski i građevinski radovi 2026.",
+    category: "Energetska infrastruktura / Gasovodi",
+    heroImage: "/images/projekti/podzemna-stanica-gasa-banatski-dvor/hero.jpg",
+    heroImageAlt: "Armirački radovi na podzemnoj stanici gasa u Banatskom Dvoru",
+    featured: true,
+    meta: [
+      { label: "Projekat", value: "Podzemna stanica gasa" },
+      { label: "Kategorija", value: "Energetska infrastruktura / Gasovodi" },
+      { label: "Lokacija", value: "Banatski Dvor, Srbija" },
+    ],
+    metaExpanded: [
+      { label: "Godina", value: "2026" },
+      { label: "Tip radova", value: "Armirački, betonski i građevinski radovi" },
+    ],
+    summaryShort:
+      "Na lokalitetu u Banatskom Dvoru izvodimo radove na podzemnoj stanici gasa — od armature i oplate do betonskih i pratećih građevinskih radova.",
+    summaryParagraphs: [
+      "Projekat podzemne stanice gasa u Banatskom Dvoru obuhvata armiračke, betonske i građevinske radove na objektu energetske infrastrukture.",
+      "Radovi se izvode uz poštovanje bezbednosnih standarda na gasnom lokalitetu i usklađenu dinamiku sa investitorom.",
+    ],
+    gallery: galleryFromFolder(
+      "/images/projekti/podzemna-stanica-gasa-banatski-dvor",
+      20,
+      "Podzemna stanica gasa Banatski Dvor",
+    ),
+  },
+  {
+    slug: "interkonektor-nis",
+    title: "Interkonektor, Niš",
+    subtitle:
+      "Građevinski radovi na gasnom interkonektoru u Nišu — trasa, objekti i prateća infrastruktura.",
+    seoTitle: "Interkonektor Niš",
+    seoDescription:
+      "Bauen — građevinski radovi na gasnom interkonektoru u Nišu 2025.",
+    category: "Energetska infrastruktura / Gasovodi",
+    heroImage: "/images/projekti/interkonektor-nis/hero.jpg",
+    heroImageAlt: "Radovi na trasi gasnog interkonektora kod Niša",
+    featured: true,
+    meta: [
+      { label: "Projekat", value: "Interkonektor Niš" },
+      { label: "Kategorija", value: "Energetska infrastruktura / Gasovodi" },
+      { label: "Lokacija", value: "Niš, Srbija" },
+    ],
+    metaExpanded: [
+      { label: "Godina", value: "2025" },
+      { label: "Tip radova", value: "Građevinski radovi na gasnoj infrastrukturi" },
+    ],
+    summaryShort:
+      "Na gasnom interkonektoru kod Niša izveli smo građevinske radove na trasi i pratećoj infrastrukturi — zahtevan teren i precizna organizacija na koridoru.",
+    summaryParagraphs: [
+      "Projekat interkonektora u Nišu deo je energetske infrastrukture i obuhvata građevinske radove na trasi, objektima i pratećim površinama.",
+      "Tim Bauen-a radio je u uslovima aktivnog koridora, uz zaštitu kosina, zemljane radove i izvođenje betonskih i montažnih faza po projektu.",
+    ],
+    gallery: galleryFromFolder(
+      "/images/projekti/interkonektor-nis",
+      24,
+      "Interkonektor Niš",
+    ),
+  },
+  {
+    slug: "primopredajna-stanica-banatski-dvor",
+    title: "Primopredajna stanica, Banatski Dvor",
+    subtitle:
+      "Izgradnja i građevinski radovi na primopredajnoj gasnoj stanici u Banatskom Dvoru.",
+    seoTitle: "Primopredajna stanica Banatski Dvor",
+    seoDescription:
+      "Bauen — primopredajna stanica gasa u Banatskom Dvoru: građevinski radovi 2025.",
+    category: "Energetska infrastruktura / Gasovodi",
+    heroImage: "/images/projekti/primopredajna-stanica-banatski-dvor/hero.jpg",
+    heroImageAlt: "Primopredajna gasna stanica Banatski Dvor",
+    featured: true,
+    meta: [
+      { label: "Projekat", value: "Primopredajna stanica" },
+      { label: "Kategorija", value: "Energetska infrastruktura / Gasovodi" },
+      { label: "Lokacija", value: "Banatski Dvor, Srbija" },
+    ],
+    metaExpanded: [
+      { label: "Godina", value: "2025" },
+      { label: "Tip radova", value: "Građevinski radovi na gasnoj stanici" },
+    ],
+    summaryShort:
+      "U Banatskom Dvoru realizovali smo građevinske radove na primopredajnoj gasnoj stanici — objekat ključan za prijem i predaju gasa.",
+    summaryParagraphs: [
+      "Primopredajna stanica u Banatskom Dvoru zahtevala je precizne građevinske radove na objektu i pratećoj infrastrukturi gasnog sistema.",
+      "Radovi su vođeni uz stroge bezbednosne procedure i usklađivanje sa tehnološkim zahtevima postrojenja.",
+    ],
+    gallery: galleryFromFolder(
+      "/images/projekti/primopredajna-stanica-banatski-dvor",
+      15,
+      "Primopredajna stanica Banatski Dvor",
+    ),
+  },
+  {
+    slug: "radovi-na-platou-sunoko-vrbas",
+    title: "Radovi na platou, Sunoko, Vrbas",
+    subtitle:
+      "Građevinski radovi na industrijskom platou Sunoko u Vrbasu.",
+    seoTitle: "Plato Sunoko Vrbas",
+    seoDescription:
+      "Bauen — radovi na industrijskom platou Sunoko u Vrbasu 2025.",
+    category: "Industrijski objekti / Niskogradnja",
+    heroImage: "/images/projekti/radovi-na-platou-sunoko-vrbas/hero.jpg",
+    heroImageAlt: "Radovi na industrijskom platou Sunoko u Vrbasu",
+    featured: true,
+    meta: [
+      { label: "Projekat", value: "Radovi na platou Sunoko" },
+      { label: "Kategorija", value: "Industrijski objekti / Niskogradnja" },
+      { label: "Lokacija", value: "Vrbas, Srbija" },
+    ],
+    metaExpanded: [
+      { label: "Godina", value: "2025" },
+      { label: "Klijent", value: "Sunoko" },
+      { label: "Tip radova", value: "Građevinski radovi na industrijskom platou" },
+    ],
+    summaryShort:
+      "Na lokalitetu Sunoko u Vrbasu izveli smo građevinske radove na industrijskom platou — priprema, betoniranje i prateći radovi.",
+    summaryParagraphs: [
+      "Projekat radova na platou Sunoko u Vrbasu obuhvatio je zemljane, betonske i prateće građevinske radove na industrijskom kompleksu.",
+      "Organizacija na aktivnom postrojenju zahtevala je usklađivanje sa radom fabrike i jasnu kontrolu faza na terenu.",
+    ],
+    gallery: galleryFromFolder(
+      "/images/projekti/radovi-na-platou-sunoko-vrbas",
+      13,
+      "Radovi na platou Sunoko Vrbas",
+    ),
+  },
+  {
+    slug: "mrs-gospodinci",
+    title: "Glavna merno-regulaciona stanica, Gospođinci",
+    subtitle:
+      "Građevinski radovi na glavnoj merno-regulacionoj stanici (MRS) u Gospođincima.",
+    seoTitle: "MRS Gospođinci",
+    seoDescription:
+      "Bauen — glavna merno-regulaciona stanica u Gospođincima: građevinski radovi 2024.",
+    category: "Energetska infrastruktura / Gasovodi",
+    heroImage: "/images/projekti/mrs-gospodinci/hero.jpg",
+    heroImageAlt: "Radovi na MRS u Gospođincima",
+    meta: [
+      { label: "Projekat", value: "Glavna merno-regulaciona stanica (MRS)" },
+      { label: "Kategorija", value: "Energetska infrastruktura / Gasovodi" },
+      { label: "Lokacija", value: "Gospođinci, Srbija" },
+    ],
+    metaExpanded: [
+      { label: "Godina", value: "2024" },
+      { label: "Tip radova", value: "Građevinski radovi na MRS" },
+    ],
+    summaryShort:
+      "U Gospođincima smo izveli građevinske radove na glavnoj merno-regulacionoj stanici — iskop, betonski radovi i prateća infrastruktura.",
+    summaryParagraphs: [
+      "Glavna merno-regulaciona stanica u Gospođincima deo je gasne infrastrukture i zahteva precizne građevinske radove oko objekata i podzemnih instalacija.",
+      "Na terenu smo kombinovali mehanizaciju, betonske i armiračke radove uz poštovanje projekta i bezbednosti na gasnom lokalitetu.",
+    ],
+    gallery: galleryFromFolder("/images/projekti/mrs-gospodinci", 5, "MRS Gospođinci"),
+  },
+  {
+    slug: "plato-km-mont-vrbas",
+    title: "Plato KM Mont, Vrbas",
+    subtitle:
+      "Uređenje i građevinski radovi na platou KM Mont u Vrbasu.",
+    seoTitle: "Plato KM Mont Vrbas",
+    seoDescription:
+      "Bauen — građevinski radovi na platou KM Mont u Vrbasu 2024.",
+    category: "Industrijski objekti / Niskogradnja",
+    heroImage: "/images/projekti/plato-km-mont-vrbas/hero.jpg",
+    heroImageAlt: "Radovi na platou KM Mont u Vrbasu",
+    meta: [
+      { label: "Projekat", value: "Plato KM Mont" },
+      { label: "Kategorija", value: "Industrijski objekti / Niskogradnja" },
+      { label: "Lokacija", value: "Vrbas, Srbija" },
+    ],
+    metaExpanded: [
+      { label: "Godina", value: "2024" },
+      { label: "Tip radova", value: "Građevinski radovi na industrijskom platou" },
+    ],
+    summaryShort:
+      "Na platou KM Mont u Vrbasu realizovali smo građevinske radove na industrijskoj površini i pratećoj infrastrukturi.",
+    summaryParagraphs: [
+      "Projekat platoa KM Mont obuhvatio je građevinske radove namenjene funkcionisanju industrijskog kompleksa u Vrbasu.",
+      "Radovi su izvedeni uz usklađivanje sa potrebama investitora i dinamikom lokaliteta.",
+    ],
+    gallery: galleryFromFolder(
+      "/images/projekti/plato-km-mont-vrbas",
+      5,
+      "Plato KM Mont Vrbas",
+    ),
+  },
+  {
+    slug: "fabrika-alkohola-kovacica",
+    title: "Fabrika alkohola, Kovačica — temelji za silose",
+    subtitle:
+      "Temelji i armiranobetonski radovi za silose u fabrici alkohola u Kovačici.",
+    seoTitle: "Fabrika alkohola Kovačica",
+    seoDescription:
+      "Bauen — temelji za silose u fabrici alkohola u Kovačici: armirački i betonski radovi 2024.",
+    category: "Industrijski objekti / Visokogradnja",
+    heroImage: "/images/projekti/fabrika-alkohola-kovacica/hero.jpg",
+    heroImageAlt: "Temelji i oplata za silose u fabrici alkohola u Kovačici",
+    meta: [
+      { label: "Projekat", value: "Fabrika alkohola — temelji za silose" },
+      { label: "Kategorija", value: "Industrijski objekti / Visokogradnja" },
+      { label: "Lokacija", value: "Kovačica, Srbija" },
+    ],
+    metaExpanded: [
+      { label: "Godina", value: "2024" },
+      { label: "Tip radova", value: "Temelji, armatura i beton za silose" },
+    ],
+    summaryShort:
+      "U fabrici alkohola u Kovačici izveli smo armiranobetonske radove na temeljima za silose — oplata, armatura i betoniranje.",
+    summaryParagraphs: [
+      "Projekat u Kovačici fokusiran je na temeljne konstrukcije za silose: priprema, armatura, oplata i betoniranje u skladu sa projektom.",
+      "Radovi su izvedeni uz kontrolu kvaliteta betona i preciznost dimenzija neophodnu za industrijske silose.",
+    ],
+    gallery: galleryFromFolder(
+      "/images/projekti/fabrika-alkohola-kovacica",
+      6,
+      "Fabrika alkohola Kovačica",
+    ),
+  },
+  {
+    slug: "kotlarnica-sunoko-vrbas",
+    title: "Kotlarnica, Sunoko, Vrbas",
+    subtitle:
+      "Građevinski radovi na kotlarnici u kompleksu Sunoko u Vrbasu.",
+    seoTitle: "Kotlarnica Sunoko Vrbas",
+    seoDescription:
+      "Bauen — građevinski radovi na kotlarnici Sunoko u Vrbasu 2023.",
+    category: "Industrijski objekti / Energetika",
+    heroImage: "/images/projekti/kotlarnica-sunoko-vrbas/hero.jpg",
+    heroImageAlt: "Radovi na kotlarnici Sunoko u Vrbasu",
+    meta: [
+      { label: "Projekat", value: "Kotlarnica Sunoko" },
+      { label: "Kategorija", value: "Industrijski objekti / Energetika" },
+      { label: "Lokacija", value: "Vrbas, Srbija" },
+    ],
+    metaExpanded: [
+      { label: "Godina", value: "2023" },
+      { label: "Klijent", value: "Sunoko" },
+      { label: "Tip radova", value: "Građevinski radovi na kotlarnici" },
+    ],
+    summaryShort:
+      "U kompleksu Sunoko u Vrbasu realizovali smo građevinske radove na kotlarnici — objekat od značaja za energetsku infrastrukturu fabrike.",
+    summaryParagraphs: [
+      "Radovi na kotlarnici Sunoko obuhvatili su građevinske faze na objektu i pratećim konstrukcijama unutar industrijskog kompleksa.",
+      "Izvođenje je usklađeno sa zahtevima postrojenja i bezbednosnim procedurama na lokalitetu.",
+    ],
+    gallery: galleryFromFolder(
+      "/images/projekti/kotlarnica-sunoko-vrbas",
+      9,
+      "Kotlarnica Sunoko Vrbas",
+    ),
+  },
+  {
+    slug: "gasifikacija-sunoko-vrbas",
+    title: "Gasifikacija, Sunoko, Vrbas",
+    subtitle:
+      "Građevinski radovi u okviru gasifikacije kompleksa Sunoko u Vrbasu.",
+    seoTitle: "Gasifikacija Sunoko Vrbas",
+    seoDescription:
+      "Bauen — radovi na gasifikaciji kompleksa Sunoko u Vrbasu 2023.",
+    category: "Energetska infrastruktura / Gasovodi",
+    heroImage: "/images/projekti/gasifikacija-sunoko-vrbas/hero.jpg",
+    heroImageAlt: "Radovi na gasifikaciji Sunoko u Vrbasu",
+    meta: [
+      { label: "Projekat", value: "Gasifikacija Sunoko" },
+      { label: "Kategorija", value: "Energetska infrastruktura / Gasovodi" },
+      { label: "Lokacija", value: "Vrbas, Srbija" },
+    ],
+    metaExpanded: [
+      { label: "Godina", value: "2023" },
+      { label: "Klijent", value: "Sunoko" },
+      { label: "Tip radova", value: "Građevinski radovi na gasifikaciji" },
+    ],
+    summaryShort:
+      "U okviru gasifikacije kompleksa Sunoko u Vrbasu izveli smo građevinske radove potrebne za gasnu infrastrukturu postrojenja.",
+    summaryParagraphs: [
+      "Projekat gasifikacije Sunoko obuhvatio je građevinske radove vezane za uvođenje i uređenje gasne infrastrukture na industrijskom lokalitetu.",
+      "Radovi su vođeni uz koordinaciju sa tehnološkim fazama projekta i bezbednosnim zahtevima gasnih instalacija.",
+    ],
+    gallery: galleryFromFolder(
+      "/images/projekti/gasifikacija-sunoko-vrbas",
+      4,
+      "Gasifikacija Sunoko Vrbas",
+    ),
+  },
+  {
+    slug: "uklanjanje-objekta-horgos-vrska-cuka",
+    title: "Uklanjanje objekta u pojasu gasovodne cevi, Horgoš — Vrška Čuka",
+    subtitle:
+      "Uklanjanje objekta u zaštitnom pojasu gasovoda na deonici Horgoš — Vrška Čuka.",
+    seoTitle: "Uklanjanje objekta Horgoš — Vrška Čuka",
+    seoDescription:
+      "Bauen — uklanjanje objekta u pojasu gasovodne cevi Horgoš — Vrška Čuka 2022.",
+    category: "Energetska infrastruktura / Gasovodi",
+    heroImage: "/images/projekti/uklanjanje-objekta-horgos-vrska-cuka/hero.jpg",
+    heroImageAlt: "Uklanjanje objekta u pojasu gasovoda Horgoš — Vrška Čuka",
+    meta: [
+      { label: "Projekat", value: "Uklanjanje objekta u pojasu gasovoda" },
+      { label: "Kategorija", value: "Energetska infrastruktura / Gasovodi" },
+      { label: "Lokacija", value: "Horgoš — Vrška Čuka, Srbija" },
+    ],
+    metaExpanded: [
+      { label: "Godina", value: "2022" },
+      { label: "Tip radova", value: "Uklanjanje objekta u zaštitnom pojasu" },
+    ],
+    summaryShort:
+      "Na deonici Horgoš — Vrška Čuka izveli smo uklanjanje objekta u zaštitnom pojasu gasovodne cevi, uz poštovanje propisa za rad u blizini gasovoda.",
+    summaryParagraphs: [
+      "Radovi u pojasu gasovodne cevi zahtevaju posebne procedure i preciznu organizaciju. Na deonici Horgoš — Vrška Čuka uklonjen je objekat koji je bio u konfliktu sa zaštitnim pojasom.",
+      "Tim je radio uz usklađivanje sa nadležnim službama i bezbednosnim zahtevima rada u blizini gasne infrastrukture.",
+    ],
+    gallery: galleryFromFolder(
+      "/images/projekti/uklanjanje-objekta-horgos-vrska-cuka",
+      3,
+      "Uklanjanje objekta Horgoš — Vrška Čuka",
+    ),
+  },
+  {
     slug: "magistralni-gasovod-balkanski-tok",
     title: "Građevinski radovi na magistralnom toku gasovoda „Balkanski tok“",
     subtitle:
@@ -62,7 +385,7 @@ export const projects: Project[] = [
     heroImage: "/images/projekti/balkanski-tok/hero.jpg",
     heroImageAlt: "Kompresorska stanica i objekti magistralnog gasovoda Balkanski tok",
     heroObjectPosition: "center 35%",
-    featured: true,
+    featured: false,
     meta: [
       { label: "Projekat", value: "Balkanski tok / Turski tok" },
       { label: "Kategorija", value: "Energetska infrastruktura / Gasovodi" },
@@ -103,7 +426,6 @@ export const projects: Project[] = [
     category: "Niskogradnja / Saobraćajna infrastruktura",
     heroImage: "/images/projekti/milos-veliki/hero.jpg",
     heroImageAlt: "Stubovi i krakovi nadvožnjaka na auto-putu Miloš Veliki",
-    featured: true,
     meta: [
       { label: "Projekat", value: "Nadvožnjak — auto-put „Miloš Veliki“" },
       { label: "Kategorija", value: "Niskogradnja / Saobraćajna infrastruktura" },
@@ -135,7 +457,6 @@ export const projects: Project[] = [
     category: "Industrijski objekti / Niskogradnja",
     heroImage: "/images/projekti/extra-auto/hero.jpg",
     heroImageAlt: "Gradilište asfaltne baze Extra Auto",
-    featured: true,
     meta: [
       { label: "Projekat", value: "Asfaltna baza Extra Auto" },
       { label: "Kategorija", value: "Industrijski objekti / Niskogradnja" },
@@ -167,7 +488,6 @@ export const projects: Project[] = [
     category: "Visokogradnja / Sportski objekti",
     heroImage: "/images/projekti/zmajevo/hero.jpg",
     heroImageAlt: "Sportski centar Zmajevo — objekat i teren",
-    featured: true,
     meta: [
       { label: "Projekat", value: "Sportski centar „Zmajevo“" },
       { label: "Kategorija", value: "Visokogradnja / Sportski objekti" },
